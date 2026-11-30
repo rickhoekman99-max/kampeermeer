@@ -134,6 +134,26 @@
 .compare-table td { font-variant-numeric: tabular-nums; }
 .compare-table tbody tr:first-child td { font-weight: 700; }
 
+/* ============ Online afspraakplanner (iframe garage.software) ============ */
+/* De planner zit op een ander domein en geeft zijn hoogte niet door, dus vaste hoogtes per breedte.
+   Onder ~640px iframebreedte zet de planner alles onder elkaar en wordt hij veel langer. */
+.planner-layout { display: grid; gap: var(--space-5); }
+.planner-frame {
+  border-radius: var(--radius-card);
+  border: 1px solid var(--line);
+  background: #fff;
+  overflow: hidden;
+}
+.planner-frame iframe { display: block; width: 100%; height: 2250px; border: 0; }
+@media (min-width: 720px) { .planner-frame iframe { height: 1180px; } }
+@media (max-width: 479px) {
+  /* Op de telefoon de planner de volle schermbreedte geven */
+  .planner-frame { margin-inline: calc(-1 * var(--gutter, 1rem)); border-radius: 0; border-inline: 0; }
+}
+.planner-fallback { font-size: var(--fs-small); color: var(--ink-muted); text-align: center; }
+.planner-info { display: grid; gap: var(--space-5); margin-top: var(--space-5); }
+@media (min-width: 900px) { .planner-info { grid-template-columns: repeat(3, 1fr); align-items: start; } }
+
 /* ============ Formulieren ============ */
 .form-layout { display: grid; gap: var(--space-7); }
 .form-layout__intro > * + * { margin-top: var(--space-4); }

@@ -28,65 +28,23 @@
             </ol>
           </nav>
           <h1 id="page-title">Afspraak maken</h1>
-          <p>Vul het formulier in, dan nemen wij zo snel mogelijk contact met u op om de afspraak te bevestigen.</p>
+          <p>Kies hieronder de werkzaamheden, een datum en een tijd die u uitkomt.</p>
       </div>
     </div>
   </section>
 
-  <section class="section" aria-label="Afspraakformulier en contactgegevens">
-    <div class="container form-layout form-layout--aside">
-      <form class="form-card" name="afspraak" method="POST" action="/api/formulier">
-          <input type="hidden" name="formulier" value="afspraak">
-          <p class="hp"><label>Laat dit veld leeg <input name="website" tabindex="-1" autocomplete="off"></label></p>
-          <fieldset>
-            <legend>Uw gegevens</legend>
-            <div class="field"><label for="af-naam">Naam</label><input id="af-naam" name="naam" autocomplete="name" required></div>
-            <div class="field-grid field-grid--2">
-              <div class="field"><label for="af-tel">Telefoon</label><input id="af-tel" name="telefoon" type="tel" autocomplete="tel" required></div>
-              <div class="field"><label for="af-mail">E-mail</label><input id="af-mail" name="email" type="email" autocomplete="email" required></div>
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>Uw voertuig</legend>
-            <div class="field">
-              <span class="label" id="af-type-label">Caravan of camper</span>
-              <div class="choice-row" role="radiogroup" aria-labelledby="af-type-label">
-                <label class="choice"><input type="radio" name="voertuig" value="caravan" required> Caravan</label>
-                <label class="choice"><input type="radio" name="voertuig" value="camper"> Camper</label>
-                <label class="choice"><input type="radio" name="voertuig" value="anders"> Anders</label>
-              </div>
-            </div>
-            <div class="field-grid field-grid--2">
-              <div class="field"><label for="af-kenteken">Kenteken</label><input id="af-kenteken" name="kenteken" autocomplete="off"></div>
-              <div class="field"><label for="af-merk">Merk en model</label><input id="af-merk" name="merk-model"></div>
-            </div>
-          </fieldset>
-          <fieldset>
-            <legend>Uw afspraak</legend>
-            <div class="field-grid field-grid--2">
-              <div class="field">
-                <label for="af-dienst">Dienst</label>
-                <select id="af-dienst" name="dienst" required>
-              <option value="" selected disabled>Kies een dienst</option>
-              <option value="apk">APK</option>
-              <option value="onderhoud">Onderhoud</option>
-              <option value="aircoservice">Aircoservice</option>
-              <option value="bandenservice">Bandenservice</option>
-              <option value="storing-diagnose">Storing / diagnose</option>
-              <option value="accessoire-opbouw">Accessoire-opbouw</option>
-              <option value="schadeherstel">Schadeherstel</option>
-              <option value="anders">Anders</option>
-                </select>
-              </div>
-              <div class="field"><label for="af-datum">Voorkeursdatum</label><input id="af-datum" name="voorkeursdatum" type="date"></div>
-            </div>
-            <div class="field"><label for="af-opmerking">Opmerking <span class="optional">(optioneel)</span></label><textarea id="af-opmerking" name="opmerking" rows="4"></textarea></div>
-          </fieldset>
-          <div class="field field--check"><input id="af-akkoord" name="akkoord" type="checkbox" required><label for="af-akkoord">Ik ga akkoord met de verwerking van mijn gegevens voor deze afspraak (zie <a href="/cookiebeleid/#formulieren">privacy</a>).</label></div>
-          <button class="btn btn--accent btn--block" type="submit">Verstuur afspraakverzoek</button>
-      </form>
+  <section class="section" aria-label="Online afspraakplanner en contactgegevens">
+    <div class="container planner-layout">
+      <div class="planner-frame">
+        <iframe
+          src="https://planner.garage.software/#/afspraken/4353333838383830"
+          title="Online afspraakplanner Kampeer &amp; Meer"
+          loading="eager"
+          referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <p class="planner-fallback">Laadt de planner niet? <a href="https://planner.garage.software/#/afspraken/4353333838383830" target="_blank" rel="noopener">Open de afspraakplanner in een nieuw venster</a> of bel ons op <a href="tel:+31113405050">0113-40 50 50</a>.</p>
 
-      <aside class="form-layout__aside">
+      <aside class="planner-info" aria-label="Openingstijden en contact">
         <div class="aside-card">
           <h2 class="aside-card__title"><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-clock"/></svg> Openingstijden</h2>
           <dl class="hours hours--light">

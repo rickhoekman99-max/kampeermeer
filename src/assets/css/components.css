@@ -307,6 +307,10 @@
 }
 .request-card h2, .request-card h3 { font-size: var(--fs-h3); text-align: center; margin-bottom: var(--space-4); }
 .request-card .btn { margin-top: var(--space-5); }
+.request-card__lead { text-align: center; color: var(--ink-muted); margin-bottom: var(--space-5); }
+.request-card--cta .checklist { font-weight: 500; }
+.request-card__alt { margin-top: var(--space-4); text-align: center; font-size: var(--fs-small); color: var(--ink-muted); }
+.request-card__alt a { color: var(--ink); font-weight: 600; }
 .field-grid { display: grid; gap: 0 var(--space-4); }
 @media (min-width: 480px) { .field-grid--2 { grid-template-columns: 1fr 1fr; } }
 .field { display: grid; gap: var(--space-1); padding-top: var(--space-3); }

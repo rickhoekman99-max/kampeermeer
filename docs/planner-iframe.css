@@ -1,0 +1,426 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* =====================================================================
+   Online afspraakplanner (planner.garage.software)
+   Eén stijl voor kampeermeer.com én autofirst-lokerse.nl:
+   neutraal antraciet + wit, zachte statuskleuren, ronde vormen.
+   Plakken in: Garagesoftware → instellingen online planner → CSS.
+   Achtergrondkleur iframe in de instellingen: #ffffff
+   ===================================================================== */
+
+/* ---------- Basis ---------- */
+html, body {
+  background: #ffffff;
+  color: #1b1f24;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+body { padding: 8px 0 24px; }
+h1, h2, h3, h4, h5, h6, p, label, li, td, th, select, input, button, a {
+  font-family: inherit;
+}
+
+/* Naam van de garage bovenaan: rustig, niet schreeuwerig */
+body > .row h1 {
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #1b1f24;
+  margin: 0 0 4px;
+  line-height: 1.25;
+}
+
+/* Kopjes per blok ("Kies één of meerdere werkzaamheden", ...) */
+h4 {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #646b77;
+  margin: 18px 0 10px;
+}
+h3, h5 {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: #1b1f24;
+  margin: 0 0 12px;
+}
+hr { border-color: #e5e7eb; }
+
+/* ---------- Stap 1: werkzaamheden ---------- */
+.panel.panel-small {
+  position: relative;
+  background: #ffffff;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin: 0 0 8px;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.panel.panel-small:hover { border-color: #b8bdc6; }
+.panel.panel-small:has(input:checked) {
+  border-color: #1b1f24;
+  background: #f4f5f2;
+}
+.panel.panel-small label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #1b1f24;
+  margin-left: 6px;
+  cursor: pointer;
+}
+/* hele kaart klikbaar */
+.panel.panel-small label::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.panel.panel-small input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  vertical-align: -3px;
+  accent-color: #1b1f24;
+  cursor: pointer;
+}
+.panel.panel-small p.small {
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: #646b77 !important;
+  margin: 4px 0 0;
+}
+.panel.panel-small p.small:empty { display: none; }
+
+/* ---------- Stap 1: maanden ---------- */
+dl.sub-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 0;
+}
+dl.sub-nav dd { margin: 0; }
+dl.sub-nav dd a {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #e5e7eb;
+  background: #ffffff;
+  color: #1b1f24;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+dl.sub-nav dd a:hover { border-color: #b8bdc6; background: #ffffff; color: #1b1f24; }
+dl.sub-nav dd.active a,
+dl.sub-nav dd.active a:hover {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  background: #1b1f24;
+  border-color: #1b1f24;
+  color: #ffffff;
+}
+
+/* ---------- Stap 1: kalender ---------- */
+table#calender {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  border-collapse: separate;
+  border-spacing: 4px;
+  margin: 0 -4px 8px;
+}
+table#calender tr,
+table#calender tr:nth-of-type(even) { background: transparent; }
+table#calender th {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #646b77;
+  padding: 4px 0;
+}
+table#calender td {
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 44px;
+  color: #1b1f24;
+  transition: transform .1s ease, box-shadow .15s ease;
+}
+table#calender td:empty { background: transparent; }
+
+table#calender td.available          { background: #dcf1e2; color: #14532d; }
+table#calender td.partial-available  { background: #fdedc8; color: #7a4d00; }
+table#calender td.not-available      { background: #fbe0de; color: #9b1c1c; }
+table#calender td.tyres-only         { background: #efe3d9; color: #6b3f1d; }
+table#calender td.disabled           { background: #f3f4f6; color: #a3a8b0; }
+
+table#calender td.available:hover,
+table#calender td.partial-available:hover,
+table#calender td.tyres-only:hover {
+  box-shadow: inset 0 0 0 2px #1b1f24;
+}
+table#calender td.selected-date,
+table#calender td.selected-date:hover {
+  background: #1b1f24;
+  color: #ffffff;
+  box-shadow: none;
+}
+
+/* Legenda als kleine bolletjes in plaats van vlakken */
+table.legenda {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  margin: 4px 0 16px;
+}
+table.legenda tbody, table.legenda tr {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  background: transparent !important;
+}
+table.legenda td,
+table.legenda td.green,
+table.legenda td.orange,
+table.legenda td.red,
+table.legenda td.gray {
+  background: transparent;
+  color: #646b77;
+  font-size: 0.75rem;
+  font-weight: 500;
+  width: auto;
+  padding: 4px 0;
+  text-align: left;
+  white-space: nowrap;
+}
+table.legenda td::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 6px;
+  vertical-align: -1px;
+}
+table.legenda td.green::before  { background: #dcf1e2; box-shadow: inset 0 0 0 1px #9fd3ae; }
+table.legenda td.orange::before { background: #fdedc8; box-shadow: inset 0 0 0 1px #f0c56b; }
+table.legenda td.red::before    { background: #fbe0de; box-shadow: inset 0 0 0 1px #efa5a0; }
+table.legenda td.gray::before   { background: #f3f4f6; box-shadow: inset 0 0 0 1px #d5d8dd; }
+
+/* Tijd en gekozen moment */
+#time {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+#selectedDateTime {
+  font-size: 0.875rem;
+  color: #646b77;
+  padding: 12px 12px 0 !important;
+}
+
+/* ---------- Formuliervelden (alle stappen) ---------- */
+label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1b1f24;
+}
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+input[type="date"],
+textarea,
+select,
+select.selectbox {
+  height: 46px;
+  padding: 0 14px;
+  border: 1.5px solid #d5d8dd;
+  border-radius: 10px;
+  background-color: #ffffff;
+  box-shadow: none;
+  color: #1b1f24;
+  font-size: 1rem;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+select, select.selectbox {
+  background-position: right 12px center;
+  padding-right: 36px;
+}
+textarea, #remarks { height: auto; min-height: 96px; padding: 12px 14px; }
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #1b1f24;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(27, 31, 36, .15);
+  outline: none;
+}
+input[type="checkbox"], input[type="radio"] { accent-color: #1b1f24; }
+
+/* Kentekenveld met NL-kentekenplaat laten staan, alleen netjes afronden */
+#license.dutchlicense {
+  width: 165px;
+  max-width: 100%;
+  height: 37px;
+  padding: 0 0 0 35px;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+/* Foutmeldingen */
+label.error { color: #b42318; }
+label.error input, label.error select, label.error textarea { border-color: #b42318; }
+small.error, .error small {
+  display: block;
+  background: transparent;
+  color: #b42318;
+  font-size: 0.8125rem;
+  font-style: normal;
+  font-weight: 500;
+  padding: 4px 0 0;
+  margin: -10px 0 10px;
+}
+span.label {
+  display: block;
+  background: transparent;
+  color: #646b77;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+  padding: 0;
+  margin: 0 0 12px;
+}
+
+/* ---------- Stap 2: blokken ---------- */
+.form-block {
+  background: #f4f5f2;
+  border: 0;
+  border-radius: 16px;
+  box-shadow: none;
+  padding: 20px 20px 8px;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+.form-block h3 { padding: 0 15px; }
+.form-block .columns > h3 { padding: 0; }
+form .form-block > .row { margin-left: 0; margin-right: 0; }
+.form-block .select-fixes { padding: 0 15px !important; margin: 0 !important; }
+
+/* ---------- Knoppen ---------- */
+.button,
+button.button,
+.button.tiny {
+  background: #1b1f24;
+  border: 0;
+  border-radius: 999px;
+  color: #ffffff;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  padding: 12px 24px;
+  margin: 8px 0 0;
+  box-shadow: none;
+  transition: background-color .15s ease, transform .1s ease;
+}
+.button:hover,
+.button:focus,
+button.button:hover,
+button.button:focus {
+  background: #3a404a;
+  color: #ffffff;
+}
+.button:active { transform: translateY(1px); }
+.button:focus-visible { outline: 3px solid rgba(27, 31, 36, .35); outline-offset: 2px; }
+
+/* Vorige stap: rustige tweede knop */
+.button.btn-prev,
+.button.btn-prev:hover,
+.button.btn-prev:focus {
+  background: #ffffff;
+  color: #1b1f24;
+  box-shadow: inset 0 0 0 1.5px #1b1f24;
+}
+.button.btn-prev:hover { background: #f4f5f2; }
+
+/* ---------- Meldingen en pop-ups ---------- */
+.alert-box,
+.alert-box.secondary {
+  background: #fdedc8;
+  border: 0;
+  border-radius: 10px;
+  color: #5c3b00;
+  font-size: 0.875rem;
+  padding: 12px 14px;
+}
+.alert-box.success { background: #dcf1e2; color: #14532d; }
+.alert-box.alert   { background: #fbe0de; color: #9b1c1c; }
+.reveal-modal {
+  border: 0;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px -12px rgba(0, 0, 0, .35);
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 24px 48px 24px 24px;
+}
+.reveal-modal .close-reveal-modal {
+  top: 14px;
+  right: 16px;
+  font-size: 1.75rem;
+  color: #646b77;
+}
+.reveal-modal-bg { background: rgba(27, 31, 36, .45); }
+
+/* ---------- Stap 3: overzicht ---------- */
+/* (kalender en legenda hebben hierboven hun eigen stijl) */
+table:not(#calender):not(.legenda) {
+  width: 100%;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  background: #ffffff;
+}
+table:not(#calender):not(.legenda) th,
+table:not(#calender):not(.legenda) td { font-size: 0.9375rem; padding: 10px 14px; }
+table:not(#calender):not(.legenda) tr:nth-of-type(even) { background: #fafaf9; }
+table:not(#calender):not(.legenda) th { color: #646b77; font-weight: 600; }
+table th h5 { margin: 0; color: #1b1f24; }
+
+/* ---------- Mobiel ---------- */
+@media (max-width: 640px) {
+  body > .row h1 { font-size: 1.25rem; }
+  table#calender { border-spacing: 3px; margin: 0 -3px 8px; }
+  table#calender td { height: 40px; line-height: 40px; font-size: 0.875rem; }
+  .button, button.button { width: 100%; float: none !important; text-align: center; }
+  #selectedDateTime { float: none !important; text-align: center; }
+
+  /* Stap 2 compacter op de telefoon */
+  .form-block { padding: 16px 0 4px; border-radius: 14px; }
+  .form-block h3 { padding: 0 15px; margin-bottom: 8px; }
+  .form-block .fixCheckbox { padding: 0 15px 4px !important; }
+  #license.dutchlicense { margin-bottom: 8px; }
+
+  /* Foutmelding: niet schermvullend bovenaan de (lange) iframe, maar als
+     compacte melding onderaan, vlak bij de knop "Volgende stap" */
+  .reveal-modal,
+  .reveal-modal.small {
+    position: fixed !important;
+    top: auto !important;
+    bottom: 16px;
+    left: 12px !important;
+    right: 12px;
+    width: auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    border-radius: 16px;
+  }
+}

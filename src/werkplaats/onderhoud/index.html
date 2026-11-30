@@ -42,28 +42,17 @@
         </div>
       </div>
 
-      <form class="request-card" method="get" action="/afspraak/" data-planner>
+      <div class="request-card request-card--cta">
         <h2>Plan uw afspraak</h2>
-        <div class="field"><label for="aanvraag-naam">Naam</label><input id="aanvraag-naam" data-planner-veld="naam" autocomplete="name"></div>
-        <div class="field-grid field-grid--2">
-          <div class="field"><label for="aanvraag-tel">Telefoon</label><input id="aanvraag-tel" data-planner-veld="telefoon" type="tel" autocomplete="tel"></div>
-          <div class="field"><label for="aanvraag-kenteken">Kenteken</label><input id="aanvraag-kenteken" data-planner-veld="kenteken" autocomplete="off"></div>
-        </div>
-        <div class="field">
-          <label for="aanvraag-dienst">Dienst</label>
-          <select id="aanvraag-dienst" name="dienst">
-            <option value="apk">APK</option>
-            <option value="onderhoud" selected>Onderhoud</option>
-            <option value="aircoservice">Aircoservice</option>
-            <option value="bandenservice">Bandenservice</option>
-            <option value="storing-diagnose">Storing / diagnose</option>
-            <option value="accessoire-opbouw">Accessoire-opbouw</option>
-            <option value="schadeherstel">Schadeherstel</option>
-            <option value="anders">Anders</option>
-          </select>
-        </div>
-        <button class="btn btn--accent btn--block" type="submit">Vraag afspraak aan</button>
-      </form>
+        <p class="request-card__lead">Kies online wat er moet gebeuren en een dag en tijd die u uitkomt.</p>
+        <ul class="checklist" role="list">
+          <li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-check"/></svg> <span>Kies de werkzaamheden</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-check"/></svg> <span>Kies een vrije datum en tijd</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-check"/></svg> <span>Vul uw gegevens in, klaar</span></li>
+        </ul>
+        <a class="btn btn--accent btn--block" href="/afspraak/">Plan direct online <svg class="icon" aria-hidden="true"><use href="/assets/img/icons.svg#i-arrow-right"/></svg></a>
+        <p class="request-card__alt">Liever bellen? <a href="tel:+31113405050">0113-40 50 50</a></p>
+      </div>
     </div>
   </section>
 
