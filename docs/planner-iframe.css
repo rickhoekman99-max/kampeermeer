@@ -51,6 +51,10 @@ hr { border-color: #e5e7eb; }
 /* ---------- Stap 1: werkzaamheden ---------- */
 .panel.panel-small {
   position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 10px;
+  align-items: start;
   background: #ffffff;
   border: 1.5px solid #e5e7eb;
   border-radius: 12px;
@@ -67,9 +71,11 @@ hr { border-color: #e5e7eb; }
   font-size: 0.9375rem;
   font-weight: 600;
   color: #1b1f24;
-  margin-left: 6px;
+  line-height: 1.35;
+  margin: 0;
   cursor: pointer;
 }
+.panel.panel-small br { display: none; }
 /* hele kaart klikbaar */
 .panel.panel-small label::after {
   content: "";
@@ -79,7 +85,7 @@ hr { border-color: #e5e7eb; }
 .panel.panel-small input[type="checkbox"] {
   width: 18px;
   height: 18px;
-  vertical-align: -3px;
+  margin: 1px 0 0 !important;
   accent-color: #1b1f24;
   cursor: pointer;
 }
@@ -87,6 +93,8 @@ hr { border-color: #e5e7eb; }
   font-size: 0.8125rem;
   line-height: 1.45;
   color: #646b77 !important;
+  grid-column: 2;
+  padding: 0 !important;
   margin: 4px 0 0;
 }
 .panel.panel-small p.small:empty { display: none; }
