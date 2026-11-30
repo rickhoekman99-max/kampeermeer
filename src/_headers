@@ -20,7 +20,8 @@
 /assets/logo/*
   Cache-Control: public, max-age=2592000
 
-# CSS en JS hebben geen versienummer in de naam: kort cachen, daarna opnieuw controleren.
+# CSS en JS: de build zet ?v=<hash> achter de links, dus nieuwe versies komen direct door.
+# Toch kort cachen, voor wie het bestand zonder versiecode opvraagt.
 /assets/css/*
   Cache-Control: public, max-age=3600, must-revalidate
 /assets/js/*

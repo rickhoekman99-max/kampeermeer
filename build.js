@@ -12,11 +12,14 @@
  * - Voegt BreadcrumbList-JSON-LD toe op basis van het kruimelpad (<nav class="crumbs">).
  * - Schrijft sitemap.xml met alle indexeerbare pagina's (zonder noindex).
  * - Bundelt de CSS uit src/assets/css/ in vaste volgorde tot dist/assets/css/site.css (geminificeerd).
+ * - Zet een versiecode (?v=…, uit de inhoud) achter de links naar site.css en main.js, zodat
+ *   browsers na een wijziging meteen de nieuwe versie laden in plaats van een oude uit de cache.
  *
  * Gebruik: node build.js
  */
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const ROOT = __dirname;
 const SRC = path.join(ROOT, 'src');
@@ -110,13 +113,31 @@ function minifyCss(css) {
   }).join('').trim();
 }
 
-function bundleCss() {
+function buildCss() {
   const dir = path.join(SRC, 'assets', 'css');
   const parts = CSS_ORDER.filter((f) => fs.existsSync(path.join(dir, f)))
     .map((f) => `/* ==== ${f} ==== */\n` + fs.readFileSync(path.join(dir, f), 'utf8'));
+  return minifyCss(parts.join('\n'));
+}
+
+function bundleCss(css) {
   const out = path.join(DIST, 'assets', 'css', 'site.css');
   fs.mkdirSync(path.dirname(out), { recursive: true });
-  fs.writeFileSync(out, minifyCss(parts.join('\n')));
+  fs.writeFileSync(out, css);
+}
+
+// Versiecodes uit de inhoud: verandert alleen als het bestand verandert.
+const shortHash = (content) => crypto.createHash('sha256').update(content).digest('hex').slice(0, 10);
+const SITE_CSS = buildCss();
+const ASSET_VERSIONS = {
+  '/assets/css/site.css': shortHash(SITE_CSS),
+  '/assets/js/main.js': shortHash(fs.readFileSync(path.join(SRC, 'assets', 'js', 'main.js'))),
+};
+function versionAssets(html) {
+  for (const [url, v] of Object.entries(ASSET_VERSIONS)) {
+    html = html.split(`"${url}"`).join(`"${url}?v=${v}"`);
+  }
+  return html;
 }
 
 function walk(dir, rel = '') {
@@ -130,7 +151,7 @@ function walk(dir, rel = '') {
       walk(srcPath, relPath);
     } else if (entry.name.endsWith('.html')) {
       const url = pageUrl(relPath);
-      const html = breadcrumbJsonLd(inlineSprite(markNav(applyIncludes(fs.readFileSync(srcPath, 'utf8')), url)), url);
+      const html = versionAssets(breadcrumbJsonLd(inlineSprite(markNav(applyIncludes(fs.readFileSync(srcPath, 'utf8')), url)), url));
       collectSitemap(html, url);
       fs.mkdirSync(path.dirname(outPath), { recursive: true });
       fs.writeFileSync(outPath, html);
@@ -145,6 +166,6 @@ function walk(dir, rel = '') {
 let pages = 0;
 fs.rmSync(DIST, { recursive: true, force: true });
 walk(SRC);
-bundleCss();
+bundleCss(SITE_CSS);
 writeSitemap();
 console.log(`Klaar: ${pages} pagina's naar dist/, ${sitemapUrls.length} in sitemap.xml`);
